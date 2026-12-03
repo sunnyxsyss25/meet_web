@@ -1,107 +1,103 @@
-
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meeting AI</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetPulse | グループワーク議事録・ハイライト支援</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-
-  <aside class="sidebar">
-    <h2>Meeting AI</h2>
-    <button class="menu active">記録</button>
-    <button class="menu">お気に入り</button>
-    <button class="menu">設定</button>
-    <p class="sidebar-bottom">Meeting Assistant</p>
-  </aside>
-
-  <main>
-    <!-- ホーム画面 -->
-    <section id="home">
-      <header>
-        <h1>記録</h1>
-        <button id="newRecord" class="primary">
-          ＋ 新規録音
-        </button>
-      </header>
-
-      <h3>すべての記録</h3>
-
-      <div class="cards">
-        <article class="record-card">
-          <div class="record-icon">🎙️</div>
-          <h3>サンプル会議</h3>
-          <p>過去の議事録</p>
-          <button class="openRecord">開く →</button>
-        </article>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">GROUP WORK</span>
+        <h1 class="brand-title">MeetPulse</h1>
       </div>
+      <p class="brand-subtitle">リアルタイム話者識別・盛り上がり検知・重要発言ハイライト・テキストマイニング</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- 操作・入力エリア -->
+    <section class="card control-panel" aria-label="議事録データ操作">
+      <h2 class="section-heading">1. リアルタイム録音・議事録操作</h2>
+      <div class="control-row">
+        <button type="button" id="startLiveBtn" class="btn btn-primary">
+          ● リアルタイム録音開始
+        </button>
+        <button type="button" id="stopLiveBtn" class="btn btn-danger-outline" disabled>
+          ■ 録音停止
+        </button>
+        <button type="button" id="loadSampleBtn" class="btn btn-secondary">
+          仮の話者A・Bデータを読み込む
+        </button>
+        <button type="button" id="resetStorageBtn" class="btn btn-danger-outline">
+          保存データをリセット
+        </button>
+      </div>
+      <p id="statusMessage" class="status-text" role="status">
+        仮データを表示中です。「リアルタイム録音開始」を押すとマイクからリアルタイム文字起こしが始まります。
+      </p>
+      <!-- 話し中の仮テキスト表示エリア -->
+      <div id="interimBox" class="status-text" style="margin-top: 8px; color: #0066cc; font-weight: bold;" hidden></div>
     </section>
 
-    <!-- 録音画面 -->
-    <section id="recording" hidden>
-      <header>
-        <button id="backHome" class="secondary">
-          ← 戻る
-        </button>
-        <h1>新しい記録</h1>
-      </header>
-
-      <div class="panel">
-        <h2>音声記録</h2>
-        <div id="waveform" class="waveform">
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
+    <!-- メイン2カラム：左に議事録、右にハイライト一覧＆テキストマイニング -->
+    <div class="workspace-grid">
+      <!-- 議事録エリア -->
+      <section class="card transcript-section" aria-label="議事録一覧">
+        <div class="section-header-flex">
+          <h2 class="section-heading">2. 議事録（発言一覧）</h2>
+          <div class="filter-group">
+            <label for="speakerFilter" class="sr-only">話者で絞り込み</label>
+            <select id="speakerFilter" class="select-input">
+              <option value="ALL">すべての話者</option>
+            </select>
+            <label class="toggle-chip">
+              <input type="checkbox" id="onlyHighlightFilter" />
+              <span>ハイライトのみ表示</span>
+            </label>
+          </div>
         </div>
+        <div id="transcriptList" class="transcript-list"></div>
+      </section>
 
-        <p id="status">録音していません</p>
-        <p id="timer">00:00</p>
+      <!-- サイドバー：ハイライト一覧＆テキストマイニング -->
+      <aside class="side-column">
+        <section class="card highlight-section" aria-label="ハイライト一覧">
+          <div class="section-header-flex">
+            <h2 class="section-heading">3. ハイライト一覧</h2>
+            <span id="highlightCount" class="count-pill">0件</span>
+          </div>
+          <p class="helper-text">
+            チェックした発言や、盛り上がりピン（音量・テンポ・手動）がここに集約されます。
+          </p>
+          <ul id="highlightList" class="highlight-list"></ul>
+        </section>
 
-        <div class="controls">
-          <button id="startBtn" class="primary">
-            ● 録音開始
+        <section class="card mining-section" aria-label="テキストマイニング">
+          <h2 class="section-heading">4. テキストマイニング（頻出語）</h2>
+          <p class="helper-text">
+            発言全体からよく使われるキーワードを抽出しています。クリックすると該当発言を絞り込みます。
+          </p>
+          <div id="keywordCloud" class="keyword-cloud"></div>
+          <button type="button" id="clearKeywordBtn" class="btn btn-ghost btn-sm" hidden>
+            キーワード絞り込みを解除
           </button>
-          <button id="stopBtn" class="secondary" disabled>
-            ■ 録音停止
-          </button>
-        </div>
-
-        <a id="downloadLink" hidden>録音データをダウンロード</a>
-      </div>
-
-      <div class="panel">
-        <h2>話者識別の判断基準</h2>
-        <label><input type="checkbox" name="criteria" value="音量"> 音量</label>
-        <label><input type="checkbox" name="criteria" value="テンポ"> テンポ</label>
-        <label><input type="checkbox" name="criteria" value="音量＆テンポ"> 音量＆テンポ</label>
-      </div>
-
-      
-<div class="panel">
-  <h2>文字起こし</h2>
-
-  <div id="transcript" class="transcript">
-    <p class="muted">
-      録音を開始すると、ここに発言内容が表示されます。
-    </p>
-  </div>
-</div>
-
-
-      <nav class="bottom-menu">
-        <button class="tab active">メイン</button>
-        <button class="tab">ハイライト</button>
-        <button class="tab">カテゴリ化</button>
-        <button class="tab">テキストマイニング</button>
-      </nav>
-    </section>
+        </section>
+      </aside>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>MeetPulse Frontend — リアルタイム議事録・盛り上がり・ハイライト管理</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
+
 </html>
