@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meet. | 会話を記録し、議論を見える化する。</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <nav class="navbar">
+    <a href="#" class="logo">m<span>e</span>et.</a>
+    <div class="nav-links">
+      <a href="#concept">Concept</a>
+      <a href="#features">Features</a>
+      <a href="#appPreview">App</a>
+      <a href="#demo">Demo</a>
+    </div>
+    <a href="#demo" class="nav-button">体験する ↗</a>
+  </nav>
+
+  <!-- メインビジュアル -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        AI × HUMAN COLLABORATION
+      </div>
+
+      <h1>
+        会話を記録する。<br>
+        <span class="nowrap-line">議論を、見える化する。</span>
+      </h1>
+
+      <p>
+        話したことを残すだけでなく、<br>
+        音量と会話のテンポから議論の盛り上がりまで可視化。<br>
+        AIの分析と人間の視点を掛け合わせ、話し合いをもっと豊かに。
+      </p>
+
+      <a href="#demo" class="primary-button">
+        アプリを体験する <span>→</span>
+      </a>
+
+      <div class="hero-note">RECORD · ANALYZE · RETHINK</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-tag tag-one">✦ VOLUME × TEMPO AI</div>
+      <div class="floating-tag tag-two">● LIVE RECORDING</div>
+
+      <div class="visual-card">
+        <div class="visual-top">
+          <span>MEETING OVERVIEW</span>
+          <span class="recording"><i></i> LIVE</span>
+        </div>
+
+        <div class="visual-title">新商品の企画会議</div>
+        <div class="visual-sub">Today · 10:30 AM · 話者識別完了</div>
+
+        <div class="waveform" id="heroWave"></div>
+
+        <div class="visual-bottom">
+          <div><strong>04</strong><small> SPEAKERS</small></div>
+          <div><strong>32</strong><small> MINUTES</small></div>
+          <div><strong>03</strong><small> HIGHLIGHTS</small></div>
+        </div>
+
+        <div class="mini-message">
+          <span>✦ AI INSIGHT</span>
+          音量と会話テンポの上昇を検知。「デザインと価格設定」の議論が盛り上がっています。
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL TO DISCOVER ↓</div>
+  </header>
+
+  <!-- 01. コンセプト -->
+  <section class="intro section reveal" id="concept">
+    <div class="section-label">01 / CONCEPT</div>
+
+    <div class="intro-content">
+      <h2>
+        議事録のその先へ。<br>
+        <span class="nowrap-line">議論の<span>「熱量と中身」</span>を見つけよう。</span>
+      </h2>
+
+      <p>
+        これまでの議事録は、誰が何を話したかを文字で残すことが中心でした。
+        しかし、本当に大切なのは発言の羅列だけではありません。
+        どこで会話のテンポが上がり、どのアイデアに熱量が集まったのか。
+      </p>
+
+      <p>
+        議論の邪魔をしないシンプルなUIの中で、AIが「音量」と「テンポ」から
+        重要ポイントを自動ピックアップ。最後に人間の目でチェックを調整することで、
+        チーム全員が納得できる振り返りを実現します。
+      </p>
+    </div>
+
+    <div class="concept-bottom">
+      <div>LISTEN</div><span>→</span>
+      <div>ANALYZE</div><span>→</span>
+      <div>HIGHLIGHT</div>
+    </div>
+  </section>
+
+  <!-- 02. 機能紹介 -->
+  <section class="features section reveal" id="features">
+    <div class="section-label">02 / FEATURES</div>
+
+    <div class="section-heading">
+      <h2>会話から、<br>4つの価値を生み出す。</h2>
+      <p>
+        アイスブレイクでの話者学習から、音量・テンポ解析、
+        テキストマイニングまでを一貫してサポートします。
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <!-- 機能1 -->
+      <article class="feature-card feature-dark">
+        <div class="feature-number">01</div>
+        <div class="feature-icon">◉</div>
+        <h3>REAL-TIME<br>TRANSCRIPTION</h3>
+        <h4>話者識別（アイスブレイク学習）＆ 自動カテゴリ化</h4>
+        <p>
+          会議冒頭のアイスブレイクでAIが声の特徴を学習し、話者を自動判定してタイムライン記録（話者名は後から変更可能）。
+          発言内容は「アイデア」「課題」「決定事項」に即座に自動分類されます。
+        </p>
+
+        <div class="feature-visual speaker-visual">
+          <div>● Speaker A → <b>Saki（田中）</b> <span>アイデア</span></div>
+          <div>● Speaker B → <b>Kenta（佐藤）</b> <span>課題</span></div>
+          <div>● Speaker C → <b>Mio（鈴木）</b> <span>決定事項</span></div>
+        </div>
+
+        <div class="ai-label">✦ SPEAKER ID &amp; AUTO-TAG</div>
+      </article>
+
+      <!-- 機能2 -->
+      <article class="feature-card feature-light">
+        <div class="feature-number">02</div>
+        <div class="feature-icon">〽</div>
+        <h3>EXCITEMENT<br>GRAPH</h3>
+        <h4>音量 × 会話テンポ解析によるグラフ化</h4>
+        <p>
+          発言の「音量の大きさ」と「会話のテンポ感」をAIがリアルタイム解析。
+          議論が盛り上がった場面や強調された発言を自動検知し、グラフで視覚化します。
+        </p>
+
+        <div class="feature-visual mini-chart">
+          <div class="chart-bars">
+            <i style="height:25%"></i>
+            <i style="height:40%"></i>
+            <i style="height:32%"></i>
+            <i style="height:70%"></i>
+            <i class="peak" style="height:95%"></i>
+            <i style="height:65%"></i>
+            <i class="peak" style="height:88%"></i>
+            <i style="height:40%"></i>
+            <i style="height:30%"></i>
+            <i style="height:60%"></i>
+          </div>
+          <div class="chart-caption">VOLUME &amp; TEMPO ACTIVITY PEAK</div>
+        </div>
+
+        <div class="ai-label">✦ VOLUME × TEMPO ANALYSIS</div>
+      </article>
+
+      <!-- 機能3 -->
+      <article class="feature-card feature-light">
+        <div class="feature-number">03</div>
+        <div class="feature-icon">☑</div>
+        <h3>HUMAN × AI<br>HIGHLIGHT</h3>
+        <h4>AI自動チェック ＆ 人間による自由なチェック編集</h4>
+        <p>
+          会話の盛り上がりは「音量」「テンポ」および<u>「音量＆テンポ」</u>の変化から判定（テンポ感のAI解析は既存サービスでも実用化されている技術を活用）。
+          まずAIが自動でチェックを付与し、その後人間の判断でチェックを増やしたり外したりできます。
+        </p>
+
+        <div class="feature-visual checklist-diagram">
+          <div class="criteria-banner">
+            <span class="criteria-title">盛り上がりの判断基準</span>
+            <div class="criteria-pills">
+              <span>音量</span>
+              <span>テンポ</span>
+              <span class="criteria-strong"><u>音量＆テンポ</u></span>
+            </div>
+            <small>※テンポ感のAI判定は既存技術を活用</small>
+          </div>
+
+          <div class="diagram-step">
+            <span class="step-badge ai">STEP 1 · AI自動チェック</span>
+            <div class="step-row">☑ 新しいターゲット層について <span>AI自動ON</span></div>
+          </div>
+
+          <div class="diagram-arrow">↓ 人間の目で意味を見極めて調整</div>
+
+          <div class="diagram-step">
+            <span class="step-badge human">STEP 2 · 人間が追加・解除</span>
+            <div class="step-row">☑ 販売チャネルの検証 <span class="tag-add">+ 人間が追加</span></div>
+            <div class="step-row is-removed">☐ 雑談・補足メモ <span class="tag-remove">- 人間が解除</span></div>
+          </div>
+        </div>
+
+        <div class="ai-label">✦ AI + HUMAN EDITABLE</div>
+      </article>
+
+      <!-- 機能4 -->
+      <article class="feature-card feature-dark">
+        <div class="feature-number">04</div>
+        <div class="feature-icon">✳</div>
+        <h3>TEXT MINING</h3>
+        <h4>頻出キーフレーズ・関連ワードの視覚化</h4>
+        <p>
+          会話内で繰り返し登場するキーフレーズや関連ワードを自動抽出。
+          「はい」「なんか」「確かに」などの相槌は除外し、議論の本質的なテーマをひと目で浮き彫りにします。
+        </p>
+
+        <div class="feature-visual word-visual">
+          <span>シンプルUI</span>
+          <b>手頃な価格</b>
+          <span>ターゲット</span>
+          <strong>デザイン性</strong>
+          <span>会話テンポ</span>
+          <b>音量解析</b>
+          <span>学生</span>
+        </div>
+
+        <div class="ai-label">✦ KEYWORD VISUALIZATION</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03. アプリ画面の紹介（ゼミ・グループワーク議論編 / クリーンな画面プレビュー） -->
+  <section class="app-preview section reveal" id="appPreview">
+    <div class="section-label">03 / APP PREVIEW</div>
+    <div class="app-preview-heading">
+      <p class="app-eyebrow">SIMPLE &amp; INTUITIVE UI/UX</p>
+      <h2>議論の邪魔をしない、<br>シンプルで見やすい画面。</h2>
+      <p>ゼミやグループワークの振り返り画面イメージ。4つのタブを切り替えて議論の流れを俯瞰できます。</p>
+    </div>
+
+    <div class="app-window" data-app-instance="preview">
+      <div class="app-topbar">
+        <div class="app-brand">meet<span>.</span></div>
+        <div class="app-status"><i></i> SEMINAR WORKSPACE</div>
+      </div>
+
+      <div class="app-main">
+        <div class="app-content">
+          <div class="app-page-title">
+            <div>
+              <p class="app-date">DECEMBER 03, 2026 · 14:00 - 14:25</p>
+              <h3>地域活性化イベントの企画ゼミ</h3>
+            </div>
+            <span class="meeting-tag"><i></i> アイスブレイク話者学習済</span>
+          </div>
+
+          <div class="app-stats">
+            <div class="stat-card"><span>参加者</span><strong>04 <small>人</small></strong></div>
+            <div class="stat-card"><span>議論時間</span><strong>24:45 <small>分</small></strong></div>
+            <div class="stat-card"><span>重要ポイント（AI＋手動）</span><strong class="js-checked-count">03 <small>件</small></strong></div>
+          </div>
+
+          <div class="app-tabs" role="tablist" aria-label="アプリ画面の切り替え">
+            <button class="app-tab active" type="button" data-tab="transcript" role="tab" aria-selected="true">文字起こし</button>
+            <button class="app-tab" type="button" data-tab="analysis" role="tab" aria-selected="false">音量・テンポ分析</button>
+            <button class="app-tab" type="button" data-tab="minutes" role="tab" aria-selected="false">自動議事録</button>
+            <button class="app-tab" type="button" data-tab="keywords" role="tab" aria-selected="false">テキストマイニング</button>
+          </div>
+
+          <!-- タブ1：文字起こし -->
+          <div class="app-panel active" data-panel="transcript" role="tabpanel">
+            <div class="panel-heading">
+              <div>
+                <h4>Live Transcription &amp; Speaker ID</h4>
+                <p>アイスブレイクで話者を自動識別 · 重要箇所にAIがチェックを付与</p>
+              </div>
+              <span class="live-label">● RECORDED</span>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter active" type="button" data-filter="all">すべて</button>
+              <button class="filter" type="button" data-filter="idea">アイデア</button>
+              <button class="filter" type="button" data-filter="issue">課題</button>
+              <button class="filter" type="button" data-filter="decision">決定事項</button>
+            </div>
+
+            <div class="app-transcript-list">
+              <div class="app-transcript-item" data-category="idea" data-msg-id="msg-1">
+                <span class="speaker-icon speaker-saki">H</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Haruka（井上）</b>
+                    <time>14:04</time>
+                    <span class="category idea">アイデア</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>大学と地元の商店街がコラボする体験型ワークショップを企画するのはどうかな？</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="issue" data-msg-id="msg-2">
+                <span class="speaker-icon speaker-kenta">R</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Ren（小林）</b>
+                    <time>14:08</time>
+                    <span class="category issue">課題</span>
+                  </div>
+                  <p>確かに面白そうだけど、平日は授業があるから運営スタッフの人数をどう確保するかが課題だね。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（手動で追加可能）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="idea" data-msg-id="msg-3">
+                <span class="speaker-icon speaker-mio">N</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Nao（渡辺）</b>
+                    <time>14:12</time>
+                    <span class="category idea">アイデア</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>土曜の午前中だけに絞って、SNSで事前に参加予約を受け付ける形にすれば少人数でも回せそう！</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="issue" data-msg-id="msg-4">
+                <span class="speaker-icon speaker-yuta">D</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Daiki（加藤）</b>
+                    <time>14:15</time>
+                    <span class="category issue">課題</span>
+                  </div>
+                  <p>はい、あと会場の使用料や材料費など、予算の上限を超えないように事前に見積もりを出す必要もありますね。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（手動で追加可能）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="decision" data-msg-id="msg-5">
+                <span class="speaker-icon speaker-saki">H</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Haruka（井上）</b>
+                    <time>14:19</time>
+                    <span class="category decision">決定事項</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>じゃあ「土曜午前開催・事前予約制」を軸にして、次回までに予算案とSNS広報案を分担して作ろう！</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="decision" data-msg-id="msg-6">
+                <span class="speaker-icon speaker-kenta">R</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b>Ren（小林）</b>
+                    <time>14:22</time>
+                    <span class="category decision">決定事項</span>
+                  </div>
+                  <p>役割分担も決まったし、AIのチェックに加えて各自で大事な議事録ポイントにもチェックを入れて共有しよう。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（手動で追加可能）</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- タブ2：音量・テンポ分析 -->
+          <div class="app-panel" data-panel="analysis" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Volume &amp; Tempo Analysis</h4>
+                <p>グラフのバーを押すと、その時間帯の対話内容（文字起こし）へ直接ジャンプします</p>
+              </div>
+              <span class="summary-label">グラフを押して発言へ移動</span>
+            </div>
+            <div class="analysis-card">
+              <div class="chart-title">
+                <strong>会話の盛り上がり推移（音量 × テンポ）</strong>
+                <span>オレンジ：AIハイライト基準超え（バーをクリック可能）</span>
+              </div>
+              <div class="activity-bars js-interactive-bars" aria-label="会話の活発さグラフ（クリックで対話内容へ移動）"></div>
+              <div class="chart-labels">
+                <span>14:00（開始）</span>
+                <span>14:12（ピーク）</span>
+                <span>14:22（終盤）</span>
+              </div>
+              <p class="chart-click-hint">👆 気になる箇所のグラフバーをクリックすると、その時点の会話ログへ移動します。</p>
+            </div>
+            <div class="insight-note">
+              <span>✦ AI INSIGHT</span>
+              <p>14:04・14:12・14:19にかけて音量と会話テンポが同時に上昇。AIが自動で重要チェックボックスをONにしました。</p>
+            </div>
+          </div>
+
+          <!-- タブ3：自動議事録 -->
+          <div class="app-panel" data-panel="minutes" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Auto-Categorized Minutes</h4>
+                <p>「▾」をクリックすると、各カテゴリーに分類された元の会話を展開できます</p>
+              </div>
+              <span class="summary-label">AI SUMMARY</span>
+            </div>
+
+            <div class="minutes-card is-open">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon idea">✦</span>
+                  <strong>アイデア</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="true">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">商店街コラボの体験型ワークショップ企画と、土曜午前開催・SNS事前予約制による運営アイデア。</p>
+              <div class="minutes-dialogue-list">
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Haruka（井上）</b> <time>14:04</time></div>
+                  <p>大学と地元の商店街がコラボする体験型ワークショップを企画するのはどうかな？</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Nao（渡辺）</b> <time>14:12</time></div>
+                  <p>土曜の午前中だけに絞って、SNSで事前に参加予約を受け付ける形にすれば少人数でも回せそう！</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="minutes-card">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon issue">!</span>
+                  <strong>課題</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="false">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">運営スタッフの人員確保と、会場使用料・材料費が予算上限を超えないための事前見積もり。</p>
+              <div class="minutes-dialogue-list" hidden>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Ren（小林）</b> <time>14:08</time></div>
+                  <p>確かに面白そうだけど、平日は授業があるから運営スタッフの人数をどう確保するかが課題だね。</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Daiki（加藤）</b> <time>14:15</time></div>
+                  <p>はい、あと会場の使用料や材料費など、予算の上限を超えないように事前に見積もりを出す必要もありますね。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="minutes-card">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon decision">✓</span>
+                  <strong>決定事項</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="false">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">「土曜午前開催・事前予約制」での企画進行と、次回までの予算案・SNS広報案の分担作成。</p>
+              <div class="minutes-dialogue-list" hidden>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Haruka（井上）</b> <time>14:19</time></div>
+                  <p>じゃあ「土曜午前開催・事前予約制」を軸にして、次回までに予算案とSNS広報案を分担して作ろう！</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b>Ren（小林）</b> <time>14:22</time></div>
+                  <p>役割分担も決まったし、AIのチェックに加えて各自で大事な議事録ポイントにもチェックを入れて共有しよう。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- タブ4：テキストマイニング -->
+          <div class="app-panel" data-panel="keywords" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Text Mining</h4>
+                <p>会話内の頻出キーフレーズを自動抽出（「はい」「なんか」「確かに」などの相槌は除外）</p>
+              </div>
+              <span class="summary-label">相槌ワード除外済</span>
+            </div>
+            <div class="keyword-visual">
+              <span class="keyword keyword-main">体験型ワークショップ</span>
+              <span class="keyword keyword-sub keyword-a">事前予約制</span>
+              <span class="keyword keyword-sub keyword-b">商店街コラボ</span>
+              <span class="keyword keyword-sub keyword-c">予算バランス</span>
+              <span class="keyword keyword-sub keyword-d">SNS広報</span>
+              <span class="keyword keyword-small keyword-e">土曜午前</span>
+              <span class="keyword keyword-small keyword-f">スタッフ確保</span>
+              <span class="keyword keyword-small keyword-g">地域活性化</span>
+            </div>
+            <div class="keyword-list">
+              <strong>頻出キーフレーズランキング（相槌・フィラー除外）</strong>
+              <div><span>体験型ワークショップ</span><b>19回</b></div>
+              <div><span>事前予約制</span><b>15回</b></div>
+              <div><span>商店街コラボ</span><b>13回</b></div>
+              <div><span>予算バランス</span><b>11回</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="app-caption">※ゼミ・グループワークでの利用イメージです。タブやグラフをクリックして表示を確認できます。</p>
+  </section>
+
+  <!-- 04. 操作体験デモ（新商品の企画会議編 / 話者名変更・編集バー付きフル操作モード） -->
+  <section class="demo section reveal" id="demo">
+    <div class="section-label">04 / INTERACTIVE DEMO</div>
+
+    <div class="section-heading">
+      <h2>実際の操作を、<br>体験してみよう。</h2>
+      <p>
+        話者名のリアルタイム変更・チェックボックスの追加解除・グラフからの発言ジャンプ・議事録の展開を実際に試せます。
+      </p>
+    </div>
+
+    <div class="app-window demo-unified-window" data-app-instance="demo">
+      <div class="app-topbar">
+        <div class="app-brand">meet<span>.</span></div>
+        <div class="app-status"><i></i> INTERACTIVE DEMO MODE</div>
+      </div>
+
+      <!-- 話者名変更バー（Demo専用の編集ツール） -->
+      <div class="speaker-rename-bar">
+        <span class="rename-title">✎ 話者名の変更（アイスブレイク識別済）：</span>
+        <div class="rename-inputs">
+          <label>Speaker A <input type="text" class="speaker-input" data-speaker="a" value="Saki（田中）"></label>
+          <label>Speaker B <input type="text" class="speaker-input" data-speaker="b" value="Kenta（佐藤）"></label>
+          <label>Speaker C <input type="text" class="speaker-input" data-speaker="c" value="Mio（鈴木）"></label>
+          <label>Speaker D <input type="text" class="speaker-input" data-speaker="d" value="Yuta（高橋）"></label>
+        </div>
+      </div>
+
+      <div class="app-main">
+        <div class="app-content">
+          <div class="app-page-title">
+            <div>
+              <p class="app-date">NOVEMBER 26, 2026 · 10:30 - 11:02</p>
+              <h3>新商品の企画会議</h3>
+            </div>
+            <span class="meeting-tag"><i></i> アイスブレイク話者学習済</span>
+          </div>
+
+          <div class="app-stats">
+            <div class="stat-card"><span>参加者</span><strong>04 <small>人</small></strong></div>
+            <div class="stat-card"><span>会議時間</span><strong>32:18 <small>分</small></strong></div>
+            <div class="stat-card"><span>重要ポイント（AI＋手動）</span><strong class="js-checked-count">03 <small>件</small></strong></div>
+          </div>
+
+          <div class="app-tabs" role="tablist" aria-label="デモ画面の切り替え">
+            <button class="app-tab active" type="button" data-tab="transcript" role="tab" aria-selected="true">文字起こし</button>
+            <button class="app-tab" type="button" data-tab="analysis" role="tab" aria-selected="false">音量・テンポ分析</button>
+            <button class="app-tab" type="button" data-tab="minutes" role="tab" aria-selected="false">自動議事録</button>
+            <button class="app-tab" type="button" data-tab="keywords" role="tab" aria-selected="false">テキストマイニング</button>
+          </div>
+
+          <!-- タブ1：文字起こし -->
+          <div class="app-panel active" data-panel="transcript" role="tabpanel">
+            <div class="panel-heading">
+              <div>
+                <h4>Live Transcription &amp; Speaker ID</h4>
+                <p>上の入力欄で話者名を変更したり、各発言のチェックボックスを自由に編集できます</p>
+              </div>
+              <span class="live-label">● EDITABLE DEMO</span>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter active" type="button" data-filter="all">すべて</button>
+              <button class="filter" type="button" data-filter="idea">アイデア</button>
+              <button class="filter" type="button" data-filter="issue">課題</button>
+              <button class="filter" type="button" data-filter="decision">決定事項</button>
+            </div>
+
+            <div class="app-transcript-list">
+              <div class="app-transcript-item" data-category="idea" data-msg-id="msg-1">
+                <span class="speaker-icon speaker-saki">S</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="a">Saki（田中）</b>
+                    <time>10:32</time>
+                    <span class="category idea">アイデア</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>若い世代をターゲットにした商品を開発するのはどうでしょうか？直感的に使えるシンプルなUIを重視したいです。</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済・クリックで編集）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="issue" data-msg-id="msg-2">
+                <span class="speaker-icon speaker-kenta">K</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="b">Kenta（佐藤）</b>
+                    <time>10:35</time>
+                    <span class="category issue">課題</span>
+                  </div>
+                  <p>確かに、ターゲットは明確ですね。ただ、価格を高く設定すると学生には手が届きにくいと思います。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（クリックで追加）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="idea" data-msg-id="msg-3">
+                <span class="speaker-icon speaker-mio">M</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="c">Mio（鈴木）</b>
+                    <time>10:39</time>
+                    <span class="category idea">アイデア</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>それなら、デザイン性を重視しつつ、手頃な価格にできる方法を考えたいです！音量と会話テンポが上がった箇所をAIが自動抽出できると便利ですよね。</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済・クリックで編集）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="issue" data-msg-id="msg-4">
+                <span class="speaker-icon speaker-yuta">Y</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="d">Yuta（高橋）</b>
+                    <time>10:43</time>
+                    <span class="category issue">課題</span>
+                  </div>
+                  <p>はい、多機能にしすぎると操作が複雑になって、肝心の議論の集中を妨げる可能性もありますね。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（クリックで追加）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="decision" data-msg-id="msg-5">
+                <span class="speaker-icon speaker-saki">S</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="a">Saki（田中）</b>
+                    <time>10:47</time>
+                    <span class="category decision">決定事項</span>
+                    <span class="ai-detected-badge">✦ 音量・テンポ上昇</span>
+                  </div>
+                  <p>まずは学生を中心としたターゲット設定で、シンプルUIと手頃な価格を両立する方向で企画を進めましょう。</p>
+                  <label class="check-label">
+                    <input type="checkbox" checked>
+                    <span>重要ポイント（AIが自動チェック済・クリックで編集）</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="app-transcript-item" data-category="decision" data-msg-id="msg-6">
+                <span class="speaker-icon speaker-kenta">K</span>
+                <div class="transcript-text">
+                  <div class="item-meta">
+                    <b class="speaker-name-label" data-speaker-target="b">Kenta（佐藤）</b>
+                    <time>10:52</time>
+                    <span class="category decision">決定事項</span>
+                  </div>
+                  <p>AIの自動チェック後に、最後は自分たちの目でも重要ポイントのチェックを追加・解除できる仕様に決定ですね。</p>
+                  <label class="check-label">
+                    <input type="checkbox">
+                    <span>重要ポイント（クリックで追加）</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- タブ2：音量・テンポ分析 -->
+          <div class="app-panel" data-panel="analysis" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Volume &amp; Tempo Analysis</h4>
+                <p>グラフのバーを押すと、その時間帯の対話内容（文字起こし）へ直接ジャンプします</p>
+              </div>
+              <span class="summary-label">グラフを押して発言へ移動</span>
+            </div>
+            <div class="analysis-card">
+              <div class="chart-title">
+                <strong>会話の盛り上がり推移（音量 × テンポ）</strong>
+                <span>オレンジ：AIハイライト基準超え（バーをクリック可能）</span>
+              </div>
+              <div class="activity-bars js-interactive-bars" aria-label="会話の活発さグラフ（クリックで対話内容へ移動）"></div>
+              <div class="chart-labels">
+                <span>10:30（開始）</span>
+                <span>10:39（ピーク）</span>
+                <span>10:52（終盤）</span>
+              </div>
+              <p class="chart-click-hint">👆 気になる箇所のグラフバーをクリックすると、その時点の会話ログへ移動します。</p>
+            </div>
+            <div class="insight-note">
+              <span>✦ AI INSIGHT</span>
+              <p>10:32・10:39・10:47にかけて音量と会話テンポが同時に上昇。AIが自動で重要チェックボックスをONにしました。</p>
+            </div>
+          </div>
+
+          <!-- タブ3：自動議事録 -->
+          <div class="app-panel" data-panel="minutes" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Auto-Categorized Minutes</h4>
+                <p>「▾」をクリックすると、各カテゴリーに分類された元の会話を展開できます</p>
+              </div>
+              <span class="summary-label">AI SUMMARY</span>
+            </div>
+
+            <div class="minutes-card is-open">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon idea">✦</span>
+                  <strong>アイデア</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="true">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">学生ターゲット・シンプルUIの採用と、音量×テンポ解析による自動ハイライト機能の導入案。</p>
+              <div class="minutes-dialogue-list">
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="a">Saki（田中）</b> <time>10:32</time></div>
+                  <p>若い世代をターゲットにした商品を開発するのはどうでしょうか？直感的に使えるシンプルなUIを重視したいです。</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="c">Mio（鈴木）</b> <time>10:39</time></div>
+                  <p>それなら、デザイン性を重視しつつ、手頃な価格にできる方法を考えたいです！音量と会話テンポが上がった箇所をAIが自動抽出できると便利ですよね。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="minutes-card">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon issue">!</span>
+                  <strong>課題</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="false">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">価格設定が高くなると学生が購入しづらい点と、多機能化による操作の複雑化リスク。</p>
+              <div class="minutes-dialogue-list" hidden>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="b">Kenta（佐藤）</b> <time>10:35</time></div>
+                  <p>確かに、ターゲットは明確ですね。ただ、価格を高く設定すると学生には手が届きにくいと思います。</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="d">Yuta（高橋）</b> <time>10:43</time></div>
+                  <p>はい、多機能にしすぎると操作が複雑になって、肝心の議論の集中を妨げる可能性もありますね。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="minutes-card">
+              <div class="minutes-header-row">
+                <div class="minutes-heading">
+                  <span class="category-icon decision">✓</span>
+                  <strong>決定事項</strong>
+                  <span class="minutes-count">2件の発言</span>
+                </div>
+                <button type="button" class="minutes-toggle-btn" aria-expanded="false">
+                  <span>関連会話を表示</span>
+                  <i class="toggle-caret">▾</i>
+                </button>
+              </div>
+              <p class="minutes-summary">学生ターゲット・シンプルUI・手頃な価格での企画進行と、AI自動チェック＋人間手動編集の併用。</p>
+              <div class="minutes-dialogue-list" hidden>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="a">Saki（田中）</b> <time>10:47</time></div>
+                  <p>まずは学生を中心としたターゲット設定で、シンプルUIと手頃な価格を両立する方向で企画を進めましょう。</p>
+                </div>
+                <div class="minutes-dialogue-item">
+                  <div class="dialogue-meta"><b class="speaker-name-label" data-speaker-target="b">Kenta（佐藤）</b> <time>10:52</time></div>
+                  <p>AIの自動チェック後に、最後は自分たちの目でも重要ポイントのチェックを追加・解除できる仕様に決定ですね。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- タブ4：テキストマイニング -->
+          <div class="app-panel" data-panel="keywords" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <h4>Text Mining</h4>
+                <p>会話内の頻出キーフレーズを自動抽出（「はい」「なんか」「確かに」などの相槌は除外）</p>
+              </div>
+              <span class="summary-label">相槌ワード除外済</span>
+            </div>
+            <div class="keyword-visual">
+              <span class="keyword keyword-main">シンプルUI</span>
+              <span class="keyword keyword-sub keyword-a">手頃な価格</span>
+              <span class="keyword keyword-sub keyword-b">デザイン性</span>
+              <span class="keyword keyword-sub keyword-c">ターゲット</span>
+              <span class="keyword keyword-sub keyword-d">会話テンポ</span>
+              <span class="keyword keyword-small keyword-e">音量解析</span>
+              <span class="keyword keyword-small keyword-f">重要チェック</span>
+              <span class="keyword keyword-small keyword-g">学生</span>
+            </div>
+            <div class="keyword-list">
+              <strong>頻出キーフレーズランキング（相槌・フィラー除外）</strong>
+              <div><span>シンプルUI</span><b>18回</b></div>
+              <div><span>手頃な価格</span><b>15回</b></div>
+              <div><span>デザイン性</span><b>14回</b></div>
+              <div><span>ターゲット</span><b>12回</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo専用の編集ステータスフッター -->
+      <div class="dashboard-footer">
+        <span>✦ AIが自動チェックした結果に、メンバーの判断でチェックを追加・解除できます。</span>
+        <span id="editStatus">現在 3 件の重要ポイントを選択中</span>
+      </div>
+    </div>
+
+    <p class="demo-caption">
+      ※ 掲載データは操作体験用のサンプルです。実際の音声認識・AI分析は実装前のイメージです。
+    </p>
+  </section>
+
+  <!-- 05. アプリの考え方 -->
+  <section class="philosophy section reveal">
+    <div class="section-label">05 / OUR APPROACH</div>
+
+    <div class="philosophy-content">
+      <div class="big-quote">“</div>
+
+      <h2>
+        AIが見つける視点と、<br>
+        人間だから気づける視点。
+      </h2>
+
+      <p class="philosophy-two-lines">
+        AIが「音量」や「テンポ」という客観的な変化から議論の熱量を捉え、人間が自分たちにとっての本当の意味や重要性を判断する。<br class="desktop-br">
+        それぞれの視点を掛け合わせることで、ただ記録するだけでは見えてこなかった議論の価値を発見します。
+      </p>
+
+      <div class="philosophy-keywords">
+        AI ANALYSIS <span>×</span> HUMAN JUDGMENT
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <a href="#" class="logo">m<span>e</span>et.</a>
+    <p>Make every conversation meaningful.</p>
+    <small>© 2026 meet. All Rights Reserved.</small>
+  </footer>
+
+</body>
+</html>
