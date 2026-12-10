@@ -1,106 +1,178 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeetPulse | グループワーク議事録・ハイライト支援</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b35">
+  <title>meet. | Meeting Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-badge">GROUP WORK</span>
-        <h1 class="brand-title">MeetPulse</h1>
-      </div>
-      <p class="brand-subtitle">リアルタイム話者識別・盛り上がり検知・重要発言ハイライト・テキストマイニング</p>
-    </div>
+  <header class="app-topbar">
+    <a class="app-brand" href="#" aria-label="meet home">m<span>e</span>et.</a>
+    <div class="topbar-center">MEETING WORKSPACE</div>
+    <div class="app-status"><i></i><span>WORKSPACE</span></div>
   </header>
 
-  <main class="container main-layout">
-    <!-- 操作・入力エリア -->
-    <section class="card control-panel" aria-label="議事録データ操作">
-      <h2 class="section-heading">1. リアルタイム録音・議事録操作</h2>
-      <div class="control-row">
-        <button type="button" id="startLiveBtn" class="btn btn-primary">
-          ● リアルタイム録音開始
-        </button>
-        <button type="button" id="stopLiveBtn" class="btn btn-danger-outline" disabled>
-          ■ 録音停止
-        </button>
-        <button type="button" id="loadSampleBtn" class="btn btn-secondary">
-          仮の話者A・Bデータを読み込む
-        </button>
-        <button type="button" id="resetStorageBtn" class="btn btn-danger-outline">
-          保存データをリセット
-        </button>
+  <main class="app-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR CONVERSATION, MORE MEANINGFUL.</p>
+        <h1>ミーティングワークスペース</h1>
+        <p class="page-description">会話を振り返り、議論の中にある大切なポイントを見つけましょう。</p>
       </div>
-      <p id="statusMessage" class="status-text" role="status">
-        仮データを表示中です。「リアルタイム録音開始」を押すとマイクからリアルタイム文字起こしが始まります。
-      </p>
-      <!-- 話し中の仮テキスト表示エリア -->
-      <div id="interimBox" class="status-text" style="margin-top: 8px; color: #0066cc; font-weight: bold;" hidden></div>
+      <div class="meeting-tag"><i></i> MEETING NOTE</div>
     </section>
 
-    <!-- メイン2カラム：左に議事録、右にハイライト一覧＆テキストマイニング -->
-    <div class="workspace-grid">
-      <!-- 議事録エリア -->
-      <section class="card transcript-section" aria-label="議事録一覧">
-        <div class="section-header-flex">
-          <h2 class="section-heading">2. 議事録（発言一覧）</h2>
-          <div class="filter-group">
-            <label for="speakerFilter" class="sr-only">話者で絞り込み</label>
-            <select id="speakerFilter" class="select-input">
+    <section class="control-panel" aria-label="音声データの操作">
+      <div class="control-copy">
+        <span class="control-kicker">START WITH AUDIO</span>
+        <h2>会話データを読み込む</h2>
+        <p>音声ファイルを送信するか、サンプルデータで操作を試せます。</p>
+      </div>
+      <div class="control-actions">
+        <label class="file-picker" for="audioInput">
+          <span class="file-icon">＋</span>
+          <span id="fileName">音声ファイルを選択</span>
+          <input type="file" id="audioInput" accept="audio/*">
+        </label>
+        <button type="button" id="sendAudioBtn" class="button button-primary" disabled>文字起こしを実行 <span>→</span></button>
+        <button type="button" id="loadSampleBtn" class="button button-secondary">サンプルを読み込む</button>
+        <button type="button" id="resetStorageBtn" class="text-button">データをリセット</button>
+      </div>
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite">サンプルデータを表示しています。チェックやメモは自動で保存されます。</p>
+    </section>
+
+    <section class="stats-grid" aria-label="ミーティング概要">
+      <article class="stat-card">
+        <span class="stat-label">TOTAL UTTERANCES</span>
+        <strong id="totalCount">0</strong>
+        <small>発言数</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">SPEAKERS</span>
+        <strong id="speakerCount">0</strong>
+        <small>話者数</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">IMPORTANT POINTS</span>
+        <strong id="highlightCount">0</strong>
+        <small>重要ポイント</small>
+      </article>
+    </section>
+
+    <section class="workspace-window">
+      <div class="window-heading">
+        <div>
+          <span class="window-eyebrow">MEETING SUMMARY</span>
+          <h2>会話を振り返る</h2>
+        </div>
+        <span class="window-date" id="todayLabel"></span>
+      </div>
+
+      <nav class="app-tabs" role="tablist" aria-label="表示切り替え">
+        <button class="app-tab active" id="tab-transcript" type="button" role="tab" aria-selected="true" aria-controls="panel-transcript" data-tab="transcript">発言一覧</button>
+        <button class="app-tab" id="tab-analysis" type="button" role="tab" aria-selected="false" aria-controls="panel-analysis" data-tab="analysis">盛り上がり分析</button>
+        <button class="app-tab" id="tab-highlights" type="button" role="tab" aria-selected="false" aria-controls="panel-highlights" data-tab="highlights">重要ポイント</button>
+        <button class="app-tab" id="tab-minutes" type="button" role="tab" aria-selected="false" aria-controls="panel-minutes" data-tab="minutes">議事録メモ</button>
+        <button class="app-tab" id="tab-mining" type="button" role="tab" aria-selected="false" aria-controls="panel-mining" data-tab="mining">テキストマイニング</button>
+      </nav>
+
+      <section class="app-panel active" id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript">
+        <div class="panel-heading">
+          <div>
+            <h3>発言一覧</h3>
+            <p>話者ごとの発言を確認し、重要だと思う部分にチェックを付けられます。</p>
+          </div>
+          <div class="filter-controls">
+            <label class="sr-only" for="speakerFilter">話者で絞り込む</label>
+            <select id="speakerFilter" class="select-control">
               <option value="ALL">すべての話者</option>
             </select>
-            <label class="toggle-chip">
-              <input type="checkbox" id="onlyHighlightFilter" />
-              <span>ハイライトのみ表示</span>
-            </label>
+            <label class="check-filter"><input type="checkbox" id="onlyHighlightFilter"><span>重要な発言のみ</span></label>
           </div>
         </div>
-        <div id="transcriptList" class="transcript-list"></div>
+        <div id="activeKeywordNotice" class="active-filter" hidden>
+          キーワード：<strong id="activeKeywordText"></strong>
+          <button type="button" id="clearKeywordBtn">解除 ×</button>
+        </div>
+        <div id="transcriptList" class="transcript-list" aria-live="polite"></div>
       </section>
 
-      <!-- サイドバー：ハイライト一覧＆テキストマイニング -->
-      <aside class="side-column">
-        <section class="card highlight-section" aria-label="ハイライト一覧">
-          <div class="section-header-flex">
-            <h2 class="section-heading">3. ハイライト一覧</h2>
-            <span id="highlightCount" class="count-pill">0件</span>
+      <section class="app-panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+        <div class="panel-heading">
+          <div>
+            <h3>会話の盛り上がり</h3>
+            <p>音量や会話テンポに変化があった発言を、時間の流れに沿って表示します。</p>
           </div>
-          <p class="helper-text">
-            チェックした発言や、盛り上がりピン（音量・テンポ・手動）がここに集約されます。
-          </p>
-          <ul id="highlightList" class="highlight-list"></ul>
-        </section>
+          <span class="analysis-legend"><i class="legend-volume"></i>音量 <i class="legend-tempo"></i>テンポ</span>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title-row"><strong>CONVERSATION FLOW</strong><span>発言ごとの検知状況</span></div>
+          <div id="conversationChart" class="conversation-chart"></div>
+          <div class="chart-axis"><span>会話のはじめ</span><span>会話の流れ →</span><span>会話の終わり</span></div>
+        </div>
+        <div class="analysis-note">
+          <span class="note-mark">✦</span>
+          <p>盛り上がりの検知は会話の変化を振り返るための目印です。重要かどうかは、発言内容を確認して判断できます。</p>
+        </div>
+      </section>
 
-        <section class="card mining-section" aria-label="テキストマイニング">
-          <h2 class="section-heading">4. テキストマイニング（頻出語）</h2>
-          <p class="helper-text">
-            発言全体からよく使われるキーワードを抽出しています。クリックすると該当発言を絞り込みます。
-          </p>
-          <div id="keywordCloud" class="keyword-cloud"></div>
-          <button type="button" id="clearKeywordBtn" class="btn btn-ghost btn-sm" hidden>
-            キーワード絞り込みを解除
-          </button>
-        </section>
-      </aside>
-    </div>
+      <section class="app-panel" id="panel-highlights" role="tabpanel" aria-labelledby="tab-highlights" hidden>
+        <div class="panel-heading">
+          <div>
+            <h3>重要ポイント</h3>
+            <p>自分たちでチェックした発言と、盛り上がりが検知された発言をまとめています。</p>
+          </div>
+          <span class="count-label" id="highlightSummaryCount">0 POINTS</span>
+        </div>
+        <ul id="highlightList" class="highlight-list"></ul>
+      </section>
+
+      <section class="app-panel" id="panel-minutes" role="tabpanel" aria-labelledby="tab-minutes" hidden>
+        <div class="panel-heading">
+          <div>
+            <h3>議事録メモ</h3>
+            <p>チェックした発言やメモをもとに、話し合いの内容を振り返れます。</p>
+          </div>
+        </div>
+        <div class="minutes-card">
+          <div class="minutes-section">
+            <span class="minutes-label">IMPORTANT POINTS</span>
+            <h4>重要な発言</h4>
+            <div id="minutesHighlights"></div>
+          </div>
+          <div class="minutes-section">
+            <span class="minutes-label">MEMBER NOTES</span>
+            <h4>発言につけたメモ</h4>
+            <div id="minutesNotes"></div>
+          </div>
+        </div>
+        <p class="minutes-footnote">※ この画面は発言チェックとメモを整理して表示します。AIによる自動要約ではありません。</p>
+      </section>
+
+      <section class="app-panel" id="panel-mining" role="tabpanel" aria-labelledby="tab-mining" hidden>
+        <div class="panel-heading">
+          <div>
+            <h3>テキストマイニング</h3>
+            <p>発言の中から頻出するキーワードを抽出します。単語を選ぶと該当する発言を確認できます。</p>
+          </div>
+          <span class="count-label">KEYWORD ANALYSIS</span>
+        </div>
+        <div id="keywordCloud" class="keyword-cloud"></div>
+        <div class="keyword-help">キーワードをクリックすると、その言葉を含む発言だけを表示します。</div>
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      <span class="footer-logo">m<span>e</span>et.</span>
+      <span>Make every conversation meaningful.</span>
+      <span>© 2026 meet.</span>
+    </footer>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <<<<<<< HEAD <p>MeetPulse Frontend — リアルタイム議事録・盛り上がり・ハイライト管理</p>
-        =======
-        <p>MeetPulse Frontend (S担当) — 議事録・盛り上がり・ハイライト管理</p>
-        >>>>>>> ce5fd0065d9c884f2dd7f9e8ec5b7da2248d14df
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
-
 </html>
